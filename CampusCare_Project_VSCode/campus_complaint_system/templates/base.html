@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusCare{% endblock %} | CampusCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark">C</span><span>Campus<span class="brand-light">Care</span><small>COMPLAINT & MAINTENANCE PORTAL</small></span>
+    </a>
+    {% if session.get('user_id') %}
+    <div class="top-actions">
+      <span class="user-chip"><span class="online-dot"></span>{{ session.get('name') }} <small>{{ session.get('role')|title }}</small></span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token_value }}">
+        <button class="btn btn-outline btn-small" type="submit">Sign out ↗</button>
+      </form>
+    </div>
+    {% else %}
+    <a class="btn btn-outline btn-small" href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
+  </header>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">{% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}</div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">CampusCare <span>·</span> University Facilities Support <span>·</span> Local demonstration system</footer>
+</body>
+</html>

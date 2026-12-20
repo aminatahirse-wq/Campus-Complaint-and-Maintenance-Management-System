@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout register-layout">
+  <div class="auth-intro"><div class="eyebrow"><span></span> JOIN THE CAMPUS COMMUNITY</div><h1>Speak up.<br><em>Make a difference.</em></h1><p>Create your student account to report campus facility issues and keep track of every update.</p><div class="feature-line">✓ &nbsp; Simple complaint submission</div><div class="feature-line">✓ &nbsp; Transparent status tracking</div><div class="feature-line">✓ &nbsp; One connected campus</div></div>
+  <div class="auth-card">
+    <div class="card-kicker">STUDENT REGISTRATION</div><h2>Create your account</h2><p class="muted">All fields are required.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="_csrf" value="{{ csrf_token_value }}">
+      <label>Full name<input name="full_name" placeholder="Your full name" required maxlength="100"></label>
+      <label>University email<input type="email" name="email" placeholder="student@university.edu" required></label>
+      <label>Password<input type="password" name="password" placeholder="At least 8 characters" required minlength="8"></label>
+      <label>Confirm password<input type="password" name="confirm_password" placeholder="Re-enter password" required></label>
+      <button class="btn btn-primary btn-full" type="submit">Create student account <span>→</span></button>
+    </form>
+    <div class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Sign in</a></div>
+  </div>
+</section>
+{% endblock %}

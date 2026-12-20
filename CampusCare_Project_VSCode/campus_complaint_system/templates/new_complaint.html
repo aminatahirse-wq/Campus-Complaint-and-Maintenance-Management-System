@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Submit complaint{% endblock %}
+{% block content %}
+<div class="page-heading"><a class="back-link" href="{{ url_for('student_dashboard') }}">← Back to dashboard</a><div class="eyebrow"><span></span> NEW SERVICE REQUEST</div><h1>Submit a complaint</h1><p class="muted">Tell us what needs attention. Please provide clear details so the team can help.</p></div>
+<div class="form-panel">
+  <div class="form-panel-head"><div class="step-number">01</div><div><h2>Complaint details</h2><p class="muted">Fields marked with * are required.</p></div></div>
+  <form method="post" class="complaint-form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token_value }}">
+    <label class="span-2">Complaint title *<input name="title" maxlength="100" placeholder="e.g. Projector not working in Room 204" required></label>
+    <label>Facility category *<select name="category" required><option value="">Choose a category</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+    <label>Campus location *<input name="location" maxlength="120" placeholder="Building, floor, room number" required></label>
+    <label class="span-2">Describe the issue *<textarea name="description" rows="5" maxlength="1200" placeholder="Explain what happened, when you noticed it, and any useful details..." required></textarea><small class="field-hint">Maximum 1,200 characters.</small></label>
+    <div class="form-actions span-2"><a class="btn btn-quiet" href="{{ url_for('student_dashboard') }}">Cancel</a><button class="btn btn-primary" type="submit">Submit complaint <span>→</span></button></div>
+  </form>
+</div>
+{% endblock %}

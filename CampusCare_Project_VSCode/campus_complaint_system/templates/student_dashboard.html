@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow"><span></span> STUDENT WORKSPACE</div><h1>Hello, {{ session.get('name').split()[0] }} <span class="wave">✦</span></h1><p class="muted">Here is an overview of your campus service requests.</p></div><a class="btn btn-primary" href="{{ url_for('new_complaint') }}">＋ Submit a complaint</a></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon purple">▤</div><span>Total complaints</span><strong>{{ stats.total }}</strong><small>All your submissions</small></div>
+  <div class="stat-card"><div class="stat-icon amber">◷</div><span>Pending</span><strong>{{ stats.pending }}</strong><small>Awaiting review</small></div>
+  <div class="stat-card"><div class="stat-icon blue">↻</div><span>In progress</span><strong>{{ stats.progress }}</strong><small>Being handled</small></div>
+  <div class="stat-card"><div class="stat-icon green">✓</div><span>Resolved</span><strong>{{ stats.resolved }}</strong><small>Successfully completed</small></div>
+</div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Your complaints</h2><p class="muted">Track the latest status of your requests.</p></div><span class="count-pill">{{ complaints|length }} records</span></div>
+  {% if complaints %}
+  <div class="table-wrap"><table><thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>LOCATION</th><th>SUBMITTED</th><th>STATUS</th><th>ADMIN NOTE</th></tr></thead><tbody>
+  {% for c in complaints %}<tr><td><strong>{{ c.title }}</strong><small class="sub-id">CC-{{ '%04d'|format(c.id) }}</small></td><td>{{ c.category }}</td><td>{{ c.location }}</td><td>{{ c.created_at }}</td><td><span class="status status-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td><td class="note-cell">{{ c.admin_note or '—' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>No complaints yet</h3><p>When you report a campus issue, it will appear here.</p><a class="btn btn-primary" href="{{ url_for('new_complaint') }}">Submit your first complaint</a></div>{% endif %}
+</section>
+{% endblock %}

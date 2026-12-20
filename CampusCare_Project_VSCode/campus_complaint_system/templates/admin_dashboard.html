@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow"><span></span> ADMINISTRATION CONSOLE</div><h1>Operations overview</h1><p class="muted">Monitor campus reports and keep service requests moving.</p></div><div class="admin-tag">● SYSTEM ADMINISTRATOR</div></div>
+<div class="stats-grid admin-stats">
+  <div class="stat-card"><div class="stat-icon purple">▤</div><span>Total complaints</span><strong>{{ stats.total }}</strong><small>All submitted requests</small></div>
+  <div class="stat-card"><div class="stat-icon amber">◷</div><span>Pending</span><strong>{{ stats.pending }}</strong><small>Need review</small></div>
+  <div class="stat-card"><div class="stat-icon blue">↻</div><span>In progress</span><strong>{{ stats.progress }}</strong><small>Currently being handled</small></div>
+  <div class="stat-card"><div class="stat-icon green">✓</div><span>Resolved</span><strong>{{ stats.resolved }}</strong><small>Completed requests</small></div>
+</div>
+<div class="summary-strip"><div><span>Registered students</span><strong>{{ stats.students }}</strong></div><div><span>Rejected requests</span><strong>{{ stats.rejected }}</strong></div><div><span>Resolution rate</span><strong>{{ ((stats.resolved / stats.total * 100)|round|int) if stats.total else 0 }}%</strong></div></div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Complaint management</h2><p class="muted">Review reports and update their status.</p></div><span class="count-pill">{{ complaints|length }} results</span></div>
+  <form method="get" class="filters"><div class="search-box"><span>⌕</span><input name="q" value="{{ search }}" placeholder="Search title, location or student"></div><select name="status"><option value="">All statuses</option>{% for s in ['Pending','In Progress','Resolved','Rejected'] %}<option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-dark btn-small">Apply filters</button><a class="btn btn-quiet btn-small" href="{{ url_for('admin_dashboard') }}">Reset</a></form>
+  {% if complaints %}
+  <div class="table-wrap"><table><thead><tr><th>COMPLAINT / STUDENT</th><th>CATEGORY</th><th>LOCATION</th><th>DESCRIPTION</th><th>STATUS & ACTION</th></tr></thead><tbody>
+  {% for c in complaints %}<tr class="admin-row"><td><strong>{{ c.title }}</strong><small class="sub-id">CC-{{ '%04d'|format(c.id) }} · {{ c.full_name }}</small><small class="sub-id">{{ c.email }}</small><small class="sub-id">{{ c.created_at }}</small></td><td>{{ c.category }}</td><td>{{ c.location }}</td><td class="description-cell">{{ c.description }}</td><td class="action-cell"><span class="status status-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span><form method="post" action="{{ url_for('update_complaint', complaint_id=c.id) }}" class="update-form"><input type="hidden" name="_csrf" value="{{ csrf_token_value }}"><select name="status" aria-label="Complaint status">{% for s in ['Pending','In Progress','Resolved','Rejected'] %}<option {% if c.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><input name="admin_note" value="{{ c.admin_note }}" placeholder="Optional admin note" maxlength="500"><button class="btn btn-primary btn-small" type="submit">Save</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon">⌕</div><h3>No matching complaints</h3><p>Try changing your search or filter.</p></div>{% endif %}
+</section>
+{% endblock %}

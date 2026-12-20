@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <div class="eyebrow"><span></span> CAMPUS SUPPORT, SIMPLIFIED</div>
+    <h1>A better campus<br><em>starts with a report.</em></h1>
+    <p>One place to report facility issues, follow progress, and help keep your university running smoothly.</p>
+    <div class="mini-stats"><div><strong>01</strong><span>Report an issue</span></div><div><strong>02</strong><span>Track progress</span></div><div><strong>03</strong><span>Get it resolved</span></div></div>
+    <div class="abstract-shape"><div class="shape-circle"></div><div class="shape-card">✦ &nbsp; Your campus, cared for.</div></div>
+  </div>
+  <div class="auth-card">
+    <div class="card-kicker">WELCOME BACK</div><h2>Sign in to CampusCare</h2><p class="muted">Enter your account details to continue.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="_csrf" value="{{ csrf_token_value }}">
+      <label>Email address<input type="email" name="email" placeholder="you@university.edu" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label>
+      <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="auth-bottom">New student? <a href="{{ url_for('register') }}">Create an account</a></div>
+    <div class="demo-note"><strong>Demo administrator</strong><br>Email: admin@campus.local<br>Password: Admin@123</div>
+  </div>
+</section>
+{% endblock %}
